@@ -1,0 +1,1540 @@
+{
+  "env": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.11.9",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "cpu_cores_physical": 6,
+    "cpu_cores_logical": 12,
+    "ram_gb": 31.95,
+    "timestamp": "2027-01-01 22:19:02"
+  },
+  "correctness": [
+    {
+      "case": "T01_空文本边界",
+      "N": 0,
+      "k": 2,
+      "expected_hits": 0,
+      "counts": {
+        "Naive-BF": 0,
+        "Iter-KMP": 0,
+        "Iter-BMH": 0,
+        "AC-Trie": 0,
+        "AC-DFA-Opt": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "T02_空模式集边界",
+      "N": 11,
+      "k": 0,
+      "expected_hits": 0,
+      "counts": {
+        "Naive-BF": 0,
+        "Iter-KMP": 0,
+        "Iter-BMH": 0,
+        "AC-Trie": 0,
+        "AC-DFA-Opt": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "T03_单字符精确匹配",
+      "N": 5,
+      "k": 2,
+      "expected_hits": 5,
+      "counts": {
+        "Naive-BF": 5,
+        "Iter-KMP": 5,
+        "Iter-BMH": 5,
+        "AC-Trie": 5,
+        "AC-DFA-Opt": 5
+      },
+      "passed": true
+    },
+    {
+      "case": "T04_模式长于文本",
+      "N": 3,
+      "k": 2,
+      "expected_hits": 0,
+      "counts": {
+        "Naive-BF": 0,
+        "Iter-KMP": 0,
+        "Iter-BMH": 0,
+        "AC-Trie": 0,
+        "AC-DFA-Opt": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "T05_零匹配无命中",
+      "N": 10,
+      "k": 3,
+      "expected_hits": 0,
+      "counts": {
+        "Naive-BF": 0,
+        "Iter-KMP": 0,
+        "Iter-BMH": 0,
+        "AC-Trie": 0,
+        "AC-DFA-Opt": 0
+      },
+      "passed": true
+    },
+    {
+      "case": "T06_全重叠嵌套模式",
+      "N": 6,
+      "k": 6,
+      "expected_hits": 15,
+      "counts": {
+        "Naive-BF": 15,
+        "Iter-KMP": 15,
+        "Iter-BMH": 15,
+        "AC-Trie": 15,
+        "AC-DFA-Opt": 15
+      },
+      "passed": true
+    },
+    {
+      "case": "T07_AC经典论文示例",
+      "N": 6,
+      "k": 4,
+      "expected_hits": 3,
+      "counts": {
+        "Naive-BF": 3,
+        "Iter-KMP": 3,
+        "Iter-BMH": 3,
+        "AC-Trie": 3,
+        "AC-DFA-Opt": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "T08_DNA碱基保守基序",
+      "N": 20,
+      "k": 4,
+      "expected_hits": 9,
+      "counts": {
+        "Naive-BF": 9,
+        "Iter-KMP": 9,
+        "Iter-BMH": 9,
+        "AC-Trie": 9,
+        "AC-DFA-Opt": 9
+      },
+      "passed": true
+    },
+    {
+      "case": "T09_NIDS安全特征检测",
+      "N": 72,
+      "k": 4,
+      "expected_hits": 3,
+      "counts": {
+        "Naive-BF": 3,
+        "Iter-KMP": 3,
+        "Iter-BMH": 3,
+        "AC-Trie": 3,
+        "AC-DFA-Opt": 3
+      },
+      "passed": true
+    },
+    {
+      "case": "T10_重复对抗串验证",
+      "N": 20,
+      "k": 3,
+      "expected_hits": 19,
+      "counts": {
+        "Naive-BF": 19,
+        "Iter-KMP": 19,
+        "Iter-BMH": 19,
+        "AC-Trie": 19,
+        "AC-DFA-Opt": 19
+      },
+      "passed": true
+    }
+  ],
+  "scale_N": [
+    {
+      "N": 10000,
+      "k": 50,
+      "M": 636,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0024,
+          "search_ms": 14.1502,
+          "search_std_ms": 0.6474,
+          "throughput_mbs": 0.674,
+          "match_count": 5,
+          "peak_mem_kb": null
+        },
+        "Iter-KMP": {
+          "build_ms": 0.0725,
+          "search_ms": 22.8668,
+          "search_std_ms": 0.3126,
+          "throughput_mbs": 0.417,
+          "match_count": 5,
+          "peak_mem_kb": null
+        },
+        "Iter-BMH": {
+          "build_ms": 0.0575,
+          "search_ms": 3.1556,
+          "search_std_ms": 0.4651,
+          "throughput_mbs": 3.022,
+          "match_count": 5,
+          "peak_mem_kb": null
+        },
+        "AC-Trie": {
+          "build_ms": 0.3697,
+          "search_ms": 0.9202,
+          "search_std_ms": 0.1023,
+          "throughput_mbs": 10.364,
+          "match_count": 5,
+          "peak_mem_kb": null
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 2.2853,
+          "search_ms": 0.6343,
+          "search_std_ms": 0.0011,
+          "throughput_mbs": 15.035,
+          "match_count": 5,
+          "peak_mem_kb": null
+        }
+      }
+    },
+    {
+      "N": 25000,
+      "k": 50,
+      "M": 636,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0017,
+          "search_ms": 35.4372,
+          "search_std_ms": 0.4601,
+          "throughput_mbs": 0.673,
+          "match_count": 12,
+          "peak_mem_kb": null
+        },
+        "Iter-KMP": {
+          "build_ms": 0.0536,
+          "search_ms": 57.3504,
+          "search_std_ms": 1.3994,
+          "throughput_mbs": 0.416,
+          "match_count": 12,
+          "peak_mem_kb": null
+        },
+        "Iter-BMH": {
+          "build_ms": 0.0538,
+          "search_ms": 8.0259,
+          "search_std_ms": 0.1362,
+          "throughput_mbs": 2.971,
+          "match_count": 12,
+          "peak_mem_kb": null
+        },
+        "AC-Trie": {
+          "build_ms": 0.2783,
+          "search_ms": 2.3724,
+          "search_std_ms": 0.0112,
+          "throughput_mbs": 10.05,
+          "match_count": 12,
+          "peak_mem_kb": null
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 2.2568,
+          "search_ms": 1.602,
+          "search_std_ms": 0.0071,
+          "throughput_mbs": 14.883,
+          "match_count": 12,
+          "peak_mem_kb": null
+        }
+      }
+    },
+    {
+      "N": 50000,
+      "k": 50,
+      "M": 636,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.002,
+          "search_ms": 71.4014,
+          "search_std_ms": 0.0522,
+          "throughput_mbs": 0.668,
+          "match_count": 25,
+          "peak_mem_kb": null
+        },
+        "Iter-KMP": {
+          "build_ms": 0.0531,
+          "search_ms": 121.5551,
+          "search_std_ms": 12.5248,
+          "throughput_mbs": 0.392,
+          "match_count": 25,
+          "peak_mem_kb": null
+        },
+        "Iter-BMH": {
+          "build_ms": 0.048,
+          "search_ms": 16.1456,
+          "search_std_ms": 0.2985,
+          "throughput_mbs": 2.953,
+          "match_count": 25,
+          "peak_mem_kb": null
+        },
+        "AC-Trie": {
+          "build_ms": 0.2883,
+          "search_ms": 4.8332,
+          "search_std_ms": 0.3117,
+          "throughput_mbs": 9.866,
+          "match_count": 25,
+          "peak_mem_kb": null
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 2.2952,
+          "search_ms": 3.2563,
+          "search_std_ms": 0.1052,
+          "throughput_mbs": 14.644,
+          "match_count": 25,
+          "peak_mem_kb": null
+        }
+      }
+    },
+    {
+      "N": 100000,
+      "k": 50,
+      "M": 636,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0023,
+          "search_ms": 146.0339,
+          "search_std_ms": 7.2745,
+          "throughput_mbs": 0.653,
+          "match_count": 50,
+          "peak_mem_kb": null
+        },
+        "Iter-KMP": {
+          "build_ms": 0.0524,
+          "search_ms": 237.4416,
+          "search_std_ms": 4.9884,
+          "throughput_mbs": 0.402,
+          "match_count": 50,
+          "peak_mem_kb": null
+        },
+        "Iter-BMH": {
+          "build_ms": 0.0481,
+          "search_ms": 32.129,
+          "search_std_ms": 0.5343,
+          "throughput_mbs": 2.968,
+          "match_count": 50,
+          "peak_mem_kb": null
+        },
+        "AC-Trie": {
+          "build_ms": 0.2937,
+          "search_ms": 9.4559,
+          "search_std_ms": 0.5615,
+          "throughput_mbs": 10.085,
+          "match_count": 50,
+          "peak_mem_kb": null
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 2.2794,
+          "search_ms": 6.534,
+          "search_std_ms": 0.3278,
+          "throughput_mbs": 14.596,
+          "match_count": 50,
+          "peak_mem_kb": null
+        }
+      }
+    },
+    {
+      "N": 200000,
+      "k": 50,
+      "M": 636,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0033,
+          "search_ms": 311.199,
+          "search_std_ms": 23.4393,
+          "throughput_mbs": 0.613,
+          "match_count": 100,
+          "peak_mem_kb": null
+        },
+        "Iter-KMP": {
+          "build_ms": 0.0611,
+          "search_ms": 572.3181,
+          "search_std_ms": 20.1041,
+          "throughput_mbs": 0.333,
+          "match_count": 100,
+          "peak_mem_kb": null
+        },
+        "Iter-BMH": {
+          "build_ms": 0.0675,
+          "search_ms": 80.7054,
+          "search_std_ms": 6.768,
+          "throughput_mbs": 2.363,
+          "match_count": 100,
+          "peak_mem_kb": null
+        },
+        "AC-Trie": {
+          "build_ms": 0.3009,
+          "search_ms": 20.1718,
+          "search_std_ms": 0.5468,
+          "throughput_mbs": 9.456,
+          "match_count": 100,
+          "peak_mem_kb": null
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 3.6394,
+          "search_ms": 16.021,
+          "search_std_ms": 2.9168,
+          "throughput_mbs": 11.905,
+          "match_count": 100,
+          "peak_mem_kb": null
+        }
+      }
+    }
+  ],
+  "scale_k": [
+    {
+      "N": 50000,
+      "k": 10,
+      "M": 124,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0165,
+          "search_ms": 14.5161,
+          "search_std_ms": 0.2279,
+          "throughput_mbs": 3.285,
+          "match_count": 25,
+          "peak_mem_kb": 0.44
+        },
+        "Iter-KMP": {
+          "build_ms": 0.048,
+          "search_ms": 23.0468,
+          "search_std_ms": 0.6532,
+          "throughput_mbs": 2.069,
+          "match_count": 25,
+          "peak_mem_kb": 2.43
+        },
+        "Iter-BMH": {
+          "build_ms": 0.0514,
+          "search_ms": 3.286,
+          "search_std_ms": 0.4083,
+          "throughput_mbs": 14.511,
+          "match_count": 25,
+          "peak_mem_kb": 4.19
+        },
+        "AC-Trie": {
+          "build_ms": 0.8505,
+          "search_ms": 3.8486,
+          "search_std_ms": 0.0261,
+          "throughput_mbs": 12.39,
+          "match_count": 25,
+          "peak_mem_kb": 34.02
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 1.5101,
+          "search_ms": 3.0405,
+          "search_std_ms": 0.3387,
+          "throughput_mbs": 15.683,
+          "match_count": 25,
+          "peak_mem_kb": 68.84
+        }
+      }
+    },
+    {
+      "N": 50000,
+      "k": 50,
+      "M": 636,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0062,
+          "search_ms": 73.1822,
+          "search_std_ms": 1.7075,
+          "throughput_mbs": 0.652,
+          "match_count": 25,
+          "peak_mem_kb": 0.74
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1256,
+          "search_ms": 118.9623,
+          "search_std_ms": 1.6816,
+          "throughput_mbs": 0.401,
+          "match_count": 25,
+          "peak_mem_kb": 9.2
+        },
+        "Iter-BMH": {
+          "build_ms": 0.1702,
+          "search_ms": 16.2765,
+          "search_std_ms": 0.3947,
+          "throughput_mbs": 2.93,
+          "match_count": 25,
+          "peak_mem_kb": 18.4
+        },
+        "AC-Trie": {
+          "build_ms": 4.3388,
+          "search_ms": 4.9675,
+          "search_std_ms": 0.1899,
+          "throughput_mbs": 9.599,
+          "match_count": 25,
+          "peak_mem_kb": 173.31
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 10.4086,
+          "search_ms": 3.2466,
+          "search_std_ms": 0.1562,
+          "throughput_mbs": 14.687,
+          "match_count": 25,
+          "peak_mem_kb": 539.93
+        }
+      }
+    },
+    {
+      "N": 50000,
+      "k": 100,
+      "M": 1223,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0108,
+          "search_ms": 148.2406,
+          "search_std_ms": 2.1441,
+          "throughput_mbs": 0.322,
+          "match_count": 25,
+          "peak_mem_kb": 1.12
+        },
+        "Iter-KMP": {
+          "build_ms": 0.2146,
+          "search_ms": 238.3895,
+          "search_std_ms": 1.6709,
+          "throughput_mbs": 0.2,
+          "match_count": 25,
+          "peak_mem_kb": 17.34
+        },
+        "Iter-BMH": {
+          "build_ms": 0.3141,
+          "search_ms": 33.7582,
+          "search_std_ms": 1.3759,
+          "throughput_mbs": 1.413,
+          "match_count": 25,
+          "peak_mem_kb": 35.86
+        },
+        "AC-Trie": {
+          "build_ms": 7.7917,
+          "search_ms": 5.524,
+          "search_std_ms": 0.0263,
+          "throughput_mbs": 8.632,
+          "match_count": 25,
+          "peak_mem_kb": 332.7
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 17.1592,
+          "search_ms": 3.4257,
+          "search_std_ms": 0.045,
+          "throughput_mbs": 13.919,
+          "match_count": 25,
+          "peak_mem_kb": 1023.34
+        }
+      }
+    },
+    {
+      "N": 50000,
+      "k": 250,
+      "M": 3036,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0091,
+          "search_ms": 365.7135,
+          "search_std_ms": 0.6766,
+          "throughput_mbs": 0.13,
+          "match_count": 25,
+          "peak_mem_kb": 2.29
+        },
+        "Iter-KMP": {
+          "build_ms": 0.5126,
+          "search_ms": 699.5528,
+          "search_std_ms": 50.3573,
+          "throughput_mbs": 0.068,
+          "match_count": 25,
+          "peak_mem_kb": 42.12
+        },
+        "Iter-BMH": {
+          "build_ms": 0.7266,
+          "search_ms": 85.471,
+          "search_std_ms": 8.1339,
+          "throughput_mbs": 0.558,
+          "match_count": 25,
+          "peak_mem_kb": 90.3
+        },
+        "AC-Trie": {
+          "build_ms": 20.6543,
+          "search_ms": 7.7293,
+          "search_std_ms": 0.6595,
+          "throughput_mbs": 6.169,
+          "match_count": 25,
+          "peak_mem_kb": 808.46
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 45.3639,
+          "search_ms": 3.6342,
+          "search_std_ms": 0.2633,
+          "throughput_mbs": 13.121,
+          "match_count": 25,
+          "peak_mem_kb": 2475.67
+        }
+      }
+    },
+    {
+      "N": 50000,
+      "k": 500,
+      "M": 6003,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0228,
+          "search_ms": 767.2862,
+          "search_std_ms": 9.6118,
+          "throughput_mbs": 0.062,
+          "match_count": 25,
+          "peak_mem_kb": 4.23
+        },
+        "Iter-KMP": {
+          "build_ms": 1.3715,
+          "search_ms": 1481.8111,
+          "search_std_ms": 35.1487,
+          "throughput_mbs": 0.032,
+          "match_count": 25,
+          "peak_mem_kb": 82.89
+        },
+        "Iter-BMH": {
+          "build_ms": 2.411,
+          "search_ms": 240.1336,
+          "search_std_ms": 2.9925,
+          "throughput_mbs": 0.199,
+          "match_count": 25,
+          "peak_mem_kb": 182.02
+        },
+        "AC-Trie": {
+          "build_ms": 47.4246,
+          "search_ms": 6.992,
+          "search_std_ms": 0.254,
+          "throughput_mbs": 6.82,
+          "match_count": 25,
+          "peak_mem_kb": 1594.48
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 96.441,
+          "search_ms": 3.9609,
+          "search_std_ms": 0.3108,
+          "throughput_mbs": 12.039,
+          "match_count": 25,
+          "peak_mem_kb": 4832.54
+        }
+      }
+    },
+    {
+      "N": 50000,
+      "k": 1000,
+      "M": 11887,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0224,
+          "search_ms": 1748.8437,
+          "search_std_ms": 2.641,
+          "throughput_mbs": 0.027,
+          "match_count": 25,
+          "peak_mem_kb": 8.13
+        },
+        "Iter-KMP": {
+          "build_ms": 1.9036,
+          "search_ms": 2639.5754,
+          "search_std_ms": 91.6678,
+          "throughput_mbs": 0.018,
+          "match_count": 25,
+          "peak_mem_kb": 164.63
+        },
+        "Iter-BMH": {
+          "build_ms": 2.9185,
+          "search_ms": 427.1547,
+          "search_std_ms": 49.3305,
+          "throughput_mbs": 0.112,
+          "match_count": 25,
+          "peak_mem_kb": 363.38
+        },
+        "AC-Trie": {
+          "build_ms": 108.5912,
+          "search_ms": 10.7012,
+          "search_std_ms": 0.5624,
+          "throughput_mbs": 4.456,
+          "match_count": 25,
+          "peak_mem_kb": 3144.55
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 188.8647,
+          "search_ms": 3.8236,
+          "search_std_ms": 0.3862,
+          "throughput_mbs": 12.471,
+          "match_count": 25,
+          "peak_mem_kb": 9476.63
+        }
+      }
+    }
+  ],
+  "ops": [
+    {
+      "N": 20000,
+      "k": 10,
+      "M": 124,
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 202351,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 202351
+        },
+        "Iter-KMP": {
+          "char_comparisons": 202312,
+          "state_transitions": 0,
+          "fail_hops": 2312,
+          "output_checks": 0,
+          "total_ops": 204624
+        },
+        "Iter-BMH": {
+          "char_comparisons": 18410,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 18410
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 2334,
+          "output_checks": 2476,
+          "total_ops": 22334
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 0,
+          "output_checks": 10,
+          "total_ops": 20000
+        }
+      }
+    },
+    {
+      "N": 20000,
+      "k": 50,
+      "M": 636,
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 1011672,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 1011672
+        },
+        "Iter-KMP": {
+          "char_comparisons": 1012009,
+          "state_transitions": 0,
+          "fail_hops": 12009,
+          "output_checks": 0,
+          "total_ops": 1024018
+        },
+        "Iter-BMH": {
+          "char_comparisons": 88450,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 88450
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 9082,
+          "output_checks": 9267,
+          "total_ops": 29082
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 0,
+          "output_checks": 10,
+          "total_ops": 20000
+        }
+      }
+    },
+    {
+      "N": 20000,
+      "k": 100,
+      "M": 1223,
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 2022449,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 2022449
+        },
+        "Iter-KMP": {
+          "char_comparisons": 2023171,
+          "state_transitions": 0,
+          "fail_hops": 23171,
+          "output_checks": 0,
+          "total_ops": 2046342
+        },
+        "Iter-BMH": {
+          "char_comparisons": 182428,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 182428
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 14057,
+          "output_checks": 14272,
+          "total_ops": 34057
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 0,
+          "output_checks": 10,
+          "total_ops": 20000
+        }
+      }
+    },
+    {
+      "N": 20000,
+      "k": 250,
+      "M": 3036,
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 5055313,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 5055313
+        },
+        "Iter-KMP": {
+          "char_comparisons": 5057340,
+          "state_transitions": 0,
+          "fail_hops": 57340,
+          "output_checks": 0,
+          "total_ops": 5114680
+        },
+        "Iter-BMH": {
+          "char_comparisons": 457314,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 457314
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 19927,
+          "output_checks": 20054,
+          "total_ops": 39927
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 0,
+          "output_checks": 10,
+          "total_ops": 20000
+        }
+      }
+    },
+    {
+      "N": 20000,
+      "k": 500,
+      "M": 6003,
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 10110976,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 10110976
+        },
+        "Iter-KMP": {
+          "char_comparisons": 10115042,
+          "state_transitions": 0,
+          "fail_hops": 115042,
+          "output_checks": 0,
+          "total_ops": 10230084
+        },
+        "Iter-BMH": {
+          "char_comparisons": 924870,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 924870
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 21326,
+          "output_checks": 21445,
+          "total_ops": 41326
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 20000,
+          "fail_hops": 0,
+          "output_checks": 10,
+          "total_ops": 20000
+        }
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "domain": "DNA",
+      "pat_len": 4,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0322,
+          "search_ms": 147.1079,
+          "search_std_ms": 10.9761,
+          "throughput_mbs": 0.324,
+          "match_count": 11702,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1471,
+          "search_ms": 199.0084,
+          "search_std_ms": 4.0006,
+          "throughput_mbs": 0.24,
+          "match_count": 11702,
+          "peak_mem_kb": 6.74
+        },
+        "Iter-BMH": {
+          "build_ms": 0.1547,
+          "search_ms": 101.7943,
+          "search_std_ms": 0.1311,
+          "throughput_mbs": 0.468,
+          "match_count": 11702,
+          "peak_mem_kb": 12.1
+        },
+        "AC-Trie": {
+          "build_ms": 0.8668,
+          "search_ms": 11.2956,
+          "search_std_ms": 0.5891,
+          "throughput_mbs": 4.221,
+          "match_count": 11702,
+          "peak_mem_kb": 32.05
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 1.4859,
+          "search_ms": 5.0002,
+          "search_std_ms": 0.031,
+          "throughput_mbs": 9.536,
+          "match_count": 11702,
+          "peak_mem_kb": 30.1
+        }
+      }
+    },
+    {
+      "domain": "DNA",
+      "pat_len": 8,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0094,
+          "search_ms": 143.8236,
+          "search_std_ms": 1.5233,
+          "throughput_mbs": 0.332,
+          "match_count": 69,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1274,
+          "search_ms": 187.0527,
+          "search_std_ms": 2.9767,
+          "throughput_mbs": 0.255,
+          "match_count": 69,
+          "peak_mem_kb": 8.62
+        },
+        "Iter-BMH": {
+          "build_ms": 0.1649,
+          "search_ms": 73.0239,
+          "search_std_ms": 0.3945,
+          "throughput_mbs": 0.653,
+          "match_count": 69,
+          "peak_mem_kb": 12.1
+        },
+        "AC-Trie": {
+          "build_ms": 2.3327,
+          "search_ms": 9.7681,
+          "search_std_ms": 0.1292,
+          "throughput_mbs": 4.882,
+          "match_count": 69,
+          "peak_mem_kb": 94.73
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 3.8377,
+          "search_ms": 3.4293,
+          "search_std_ms": 0.1377,
+          "throughput_mbs": 13.905,
+          "match_count": 69,
+          "peak_mem_kb": 75.28
+        }
+      }
+    },
+    {
+      "domain": "DNA",
+      "pat_len": 16,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0111,
+          "search_ms": 143.5545,
+          "search_std_ms": 1.5321,
+          "throughput_mbs": 0.332,
+          "match_count": 24,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.174,
+          "search_ms": 189.3422,
+          "search_std_ms": 1.066,
+          "throughput_mbs": 0.252,
+          "match_count": 24,
+          "peak_mem_kb": 12.37
+        },
+        "Iter-BMH": {
+          "build_ms": 0.1895,
+          "search_ms": 70.9271,
+          "search_std_ms": 0.1999,
+          "throughput_mbs": 0.672,
+          "match_count": 24,
+          "peak_mem_kb": 12.1
+        },
+        "AC-Trie": {
+          "build_ms": 5.3229,
+          "search_ms": 9.9509,
+          "search_std_ms": 0.2966,
+          "throughput_mbs": 4.792,
+          "match_count": 24,
+          "peak_mem_kb": 228.78
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 9.1071,
+          "search_ms": 3.3894,
+          "search_std_ms": 0.0646,
+          "throughput_mbs": 14.068,
+          "match_count": 24,
+          "peak_mem_kb": 172.48
+        }
+      }
+    },
+    {
+      "domain": "DNA",
+      "pat_len": 32,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0113,
+          "search_ms": 159.754,
+          "search_std_ms": 3.4818,
+          "throughput_mbs": 0.298,
+          "match_count": 25,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.2483,
+          "search_ms": 222.0497,
+          "search_std_ms": 12.1408,
+          "throughput_mbs": 0.215,
+          "match_count": 25,
+          "peak_mem_kb": 19.87
+        },
+        "Iter-BMH": {
+          "build_ms": 0.2289,
+          "search_ms": 77.4181,
+          "search_std_ms": 1.8154,
+          "throughput_mbs": 0.616,
+          "match_count": 25,
+          "peak_mem_kb": 12.1
+        },
+        "AC-Trie": {
+          "build_ms": 11.4064,
+          "search_ms": 10.9118,
+          "search_std_ms": 1.5278,
+          "throughput_mbs": 4.37,
+          "match_count": 25,
+          "peak_mem_kb": 509.21
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 31.5884,
+          "search_ms": 3.7989,
+          "search_std_ms": 0.3325,
+          "throughput_mbs": 12.552,
+          "match_count": 25,
+          "peak_mem_kb": 378.76
+        }
+      }
+    },
+    {
+      "domain": "DNA",
+      "pat_len": 64,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0106,
+          "search_ms": 166.0601,
+          "search_std_ms": 12.3764,
+          "throughput_mbs": 0.287,
+          "match_count": 24,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.3732,
+          "search_ms": 192.5222,
+          "search_std_ms": 3.6687,
+          "throughput_mbs": 0.248,
+          "match_count": 24,
+          "peak_mem_kb": 34.87
+        },
+        "Iter-BMH": {
+          "build_ms": 0.3204,
+          "search_ms": 75.1151,
+          "search_std_ms": 1.2042,
+          "throughput_mbs": 0.635,
+          "match_count": 24,
+          "peak_mem_kb": 12.1
+        },
+        "AC-Trie": {
+          "build_ms": 24.1494,
+          "search_ms": 10.2156,
+          "search_std_ms": 0.0892,
+          "throughput_mbs": 4.668,
+          "match_count": 24,
+          "peak_mem_kb": 1061.91
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 42.5586,
+          "search_ms": 3.3711,
+          "search_std_ms": 0.0425,
+          "throughput_mbs": 14.145,
+          "match_count": 24,
+          "peak_mem_kb": 782.66
+        }
+      }
+    },
+    {
+      "domain": "ASCII",
+      "pat_len": 4,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0121,
+          "search_ms": 86.9857,
+          "search_std_ms": 1.1393,
+          "throughput_mbs": 0.548,
+          "match_count": 25,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1562,
+          "search_ms": 137.3646,
+          "search_std_ms": 0.1701,
+          "throughput_mbs": 0.347,
+          "match_count": 25,
+          "peak_mem_kb": 8.7
+        },
+        "Iter-BMH": {
+          "build_ms": 0.2415,
+          "search_ms": 33.4428,
+          "search_std_ms": 0.1646,
+          "throughput_mbs": 1.426,
+          "match_count": 25,
+          "peak_mem_kb": 15.82
+        },
+        "AC-Trie": {
+          "build_ms": 3.4467,
+          "search_ms": 4.7742,
+          "search_std_ms": 0.0594,
+          "throughput_mbs": 9.988,
+          "match_count": 25,
+          "peak_mem_kb": 131.1
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 6.7085,
+          "search_ms": 3.3565,
+          "search_std_ms": 0.0357,
+          "throughput_mbs": 14.206,
+          "match_count": 25,
+          "peak_mem_kb": 404.02
+        }
+      }
+    },
+    {
+      "domain": "ASCII",
+      "pat_len": 8,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0104,
+          "search_ms": 85.9223,
+          "search_std_ms": 1.2505,
+          "throughput_mbs": 0.555,
+          "match_count": 25,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1336,
+          "search_ms": 139.204,
+          "search_std_ms": 2.8542,
+          "throughput_mbs": 0.343,
+          "match_count": 25,
+          "peak_mem_kb": 9.43
+        },
+        "Iter-BMH": {
+          "build_ms": 0.1895,
+          "search_ms": 26.719,
+          "search_std_ms": 0.2056,
+          "throughput_mbs": 1.785,
+          "match_count": 25,
+          "peak_mem_kb": 17.66
+        },
+        "AC-Trie": {
+          "build_ms": 3.7253,
+          "search_ms": 5.2105,
+          "search_std_ms": 0.2582,
+          "throughput_mbs": 9.151,
+          "match_count": 25,
+          "peak_mem_kb": 157.65
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 8.0224,
+          "search_ms": 3.4338,
+          "search_std_ms": 0.1401,
+          "throughput_mbs": 13.887,
+          "match_count": 25,
+          "peak_mem_kb": 493.73
+        }
+      }
+    },
+    {
+      "domain": "ASCII",
+      "pat_len": 16,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0118,
+          "search_ms": 88.0333,
+          "search_std_ms": 1.6447,
+          "throughput_mbs": 0.542,
+          "match_count": 25,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1571,
+          "search_ms": 136.2212,
+          "search_std_ms": 2.15,
+          "throughput_mbs": 0.35,
+          "match_count": 25,
+          "peak_mem_kb": 11.82
+        },
+        "Iter-BMH": {
+          "build_ms": 0.2165,
+          "search_ms": 16.0377,
+          "search_std_ms": 0.6907,
+          "throughput_mbs": 2.973,
+          "match_count": 25,
+          "peak_mem_kb": 26.2
+        },
+        "AC-Trie": {
+          "build_ms": 5.6508,
+          "search_ms": 4.9339,
+          "search_std_ms": 0.0225,
+          "throughput_mbs": 9.665,
+          "match_count": 25,
+          "peak_mem_kb": 244.34
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 13.3698,
+          "search_ms": 3.4224,
+          "search_std_ms": 0.3853,
+          "throughput_mbs": 13.933,
+          "match_count": 25,
+          "peak_mem_kb": 752.87
+        }
+      }
+    },
+    {
+      "domain": "ASCII",
+      "pat_len": 32,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0094,
+          "search_ms": 90.0662,
+          "search_std_ms": 4.7071,
+          "throughput_mbs": 0.529,
+          "match_count": 25,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.206,
+          "search_ms": 166.4594,
+          "search_std_ms": 12.2637,
+          "throughput_mbs": 0.286,
+          "match_count": 25,
+          "peak_mem_kb": 16.99
+        },
+        "Iter-BMH": {
+          "build_ms": 0.2771,
+          "search_ms": 12.1556,
+          "search_std_ms": 2.3758,
+          "throughput_mbs": 3.923,
+          "match_count": 25,
+          "peak_mem_kb": 40.59
+        },
+        "AC-Trie": {
+          "build_ms": 10.8996,
+          "search_ms": 4.9771,
+          "search_std_ms": 1.3604,
+          "throughput_mbs": 9.581,
+          "match_count": 25,
+          "peak_mem_kb": 432.2
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 27.6909,
+          "search_ms": 4.248,
+          "search_std_ms": 0.5895,
+          "throughput_mbs": 11.225,
+          "match_count": 25,
+          "peak_mem_kb": 1318.45
+        }
+      }
+    },
+    {
+      "domain": "ASCII",
+      "pat_len": 64,
+      "N": 50000,
+      "k": 60,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0111,
+          "search_ms": 110.1109,
+          "search_std_ms": 11.2317,
+          "throughput_mbs": 0.433,
+          "match_count": 25,
+          "peak_mem_kb": 0.73
+        },
+        "Iter-KMP": {
+          "build_ms": 0.2675,
+          "search_ms": 169.492,
+          "search_std_ms": 6.5936,
+          "throughput_mbs": 0.281,
+          "match_count": 25,
+          "peak_mem_kb": 26.91
+        },
+        "Iter-BMH": {
+          "build_ms": 0.5903,
+          "search_ms": 10.0207,
+          "search_std_ms": 0.4384,
+          "throughput_mbs": 4.759,
+          "match_count": 25,
+          "peak_mem_kb": 64.08
+        },
+        "AC-Trie": {
+          "build_ms": 23.7451,
+          "search_ms": 6.2971,
+          "search_std_ms": 1.2644,
+          "throughput_mbs": 7.572,
+          "match_count": 25,
+          "peak_mem_kb": 794.53
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 51.5148,
+          "search_ms": 5.5482,
+          "search_std_ms": 0.8328,
+          "throughput_mbs": 8.594,
+          "match_count": 25,
+          "peak_mem_kb": 2404.19
+        }
+      }
+    }
+  ],
+  "adversarial": [
+    {
+      "mode": "worst_case_shift",
+      "label": "低熵重复最坏位移(Worst-Case Shift)",
+      "N": 15000,
+      "k": 40,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.053,
+          "search_ms": 305.8841,
+          "search_std_ms": 68.7702,
+          "throughput_mbs": 0.047,
+          "match_count": 600,
+          "peak_mem_kb": 0.57
+        },
+        "Iter-KMP": {
+          "build_ms": 0.1722,
+          "search_ms": 81.1452,
+          "search_std_ms": 1.2431,
+          "throughput_mbs": 0.176,
+          "match_count": 600,
+          "peak_mem_kb": 8.46
+        },
+        "Iter-BMH": {
+          "build_ms": 0.2033,
+          "search_ms": 392.2305,
+          "search_std_ms": 14.321,
+          "throughput_mbs": 0.036,
+          "match_count": 600,
+          "peak_mem_kb": 8.16
+        },
+        "AC-Trie": {
+          "build_ms": 1.7996,
+          "search_ms": 15.1652,
+          "search_std_ms": 1.0596,
+          "throughput_mbs": 0.943,
+          "match_count": 600,
+          "peak_mem_kb": 56.21
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 3.3399,
+          "search_ms": 1.4449,
+          "search_std_ms": 0.138,
+          "throughput_mbs": 9.9,
+          "match_count": 600,
+          "peak_mem_kb": 40.3
+        }
+      },
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 4843621,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 4843621
+        },
+        "Iter-KMP": {
+          "char_comparisons": 1043580,
+          "state_transitions": 0,
+          "fail_hops": 443580,
+          "output_checks": 0,
+          "total_ops": 1487160
+        },
+        "Iter-BMH": {
+          "char_comparisons": 5294903,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 5294903
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 15000,
+          "fail_hops": 357690,
+          "output_checks": 357909,
+          "total_ops": 372690
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 15000,
+          "fail_hops": 480,
+          "output_checks": 765,
+          "total_ops": 15480
+        }
+      }
+    },
+    {
+      "mode": "nested_overlap",
+      "label": "高重叠嵌套前缀链(Nested Overlap)",
+      "N": 15000,
+      "k": 40,
+      "results": {
+        "Naive-BF": {
+          "build_ms": 0.0119,
+          "search_ms": 654.1837,
+          "search_std_ms": 13.0282,
+          "throughput_mbs": 0.022,
+          "match_count": 14999,
+          "peak_mem_kb": 0.57
+        },
+        "Iter-KMP": {
+          "build_ms": 0.2346,
+          "search_ms": 101.3534,
+          "search_std_ms": 2.3457,
+          "throughput_mbs": 0.141,
+          "match_count": 14999,
+          "peak_mem_kb": 8.25
+        },
+        "Iter-BMH": {
+          "build_ms": 0.1755,
+          "search_ms": 60.074,
+          "search_std_ms": 0.9606,
+          "throughput_mbs": 0.238,
+          "match_count": 14999,
+          "peak_mem_kb": 8.16
+        },
+        "AC-Trie": {
+          "build_ms": 1.0264,
+          "search_ms": 17.5661,
+          "search_std_ms": 0.6018,
+          "throughput_mbs": 0.814,
+          "match_count": 14999,
+          "peak_mem_kb": 22.58
+        },
+        "AC-DFA-Opt": {
+          "build_ms": 1.6354,
+          "search_ms": 5.2912,
+          "search_std_ms": 0.1315,
+          "throughput_mbs": 2.704,
+          "match_count": 14999,
+          "peak_mem_kb": 20.66
+        }
+      },
+      "ops": {
+        "Naive-BF": {
+          "char_comparisons": 8959924,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 8959924
+        },
+        "Iter-KMP": {
+          "char_comparisons": 1184443,
+          "state_transitions": 0,
+          "fail_hops": 584443,
+          "output_checks": 0,
+          "total_ops": 1768886
+        },
+        "Iter-BMH": {
+          "char_comparisons": 614432,
+          "state_transitions": 0,
+          "fail_hops": 0,
+          "output_checks": 0,
+          "total_ops": 614432
+        },
+        "AC-Trie": {
+          "char_comparisons": 0,
+          "state_transitions": 15000,
+          "fail_hops": 374675,
+          "output_checks": 374700,
+          "total_ops": 389675
+        },
+        "AC-DFA-Opt": {
+          "char_comparisons": 0,
+          "state_transitions": 15000,
+          "fail_hops": 14998,
+          "output_checks": 29997,
+          "total_ops": 29998
+        }
+      }
+    }
+  ]
+}

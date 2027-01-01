@@ -1,0 +1,12 @@
+=== 多模式字符串精确匹配算法：功能正确性与边界验证 ===
+[PASS] T01_空文本边界        | N=0   k=2  | Hits=0   | Naive-BF=0 Iter-KMP=0 Iter-BMH=0 AC-Trie=0 AC-DFA-Opt=0
+[PASS] T02_空模式集边界       | N=11  k=0  | Hits=0   | Naive-BF=0 Iter-KMP=0 Iter-BMH=0 AC-Trie=0 AC-DFA-Opt=0
+[PASS] T03_单字符精确匹配      | N=5   k=2  | Hits=5   | Naive-BF=5 Iter-KMP=5 Iter-BMH=5 AC-Trie=5 AC-DFA-Opt=5
+[PASS] T04_模式长于文本       | N=3   k=2  | Hits=0   | Naive-BF=0 Iter-KMP=0 Iter-BMH=0 AC-Trie=0 AC-DFA-Opt=0
+[PASS] T05_零匹配无命中       | N=10  k=3  | Hits=0   | Naive-BF=0 Iter-KMP=0 Iter-BMH=0 AC-Trie=0 AC-DFA-Opt=0
+[PASS] T06_全重叠嵌套模式      | N=6   k=6  | Hits=15  | Naive-BF=15 Iter-KMP=15 Iter-BMH=15 AC-Trie=15 AC-DFA-Opt=15
+[PASS] T07_AC经典论文示例     | N=6   k=4  | Hits=3   | Naive-BF=3 Iter-KMP=3 Iter-BMH=3 AC-Trie=3 AC-DFA-Opt=3
+[PASS] T08_DNA碱基保守基序    | N=20  k=4  | Hits=9   | Naive-BF=9 Iter-KMP=9 Iter-BMH=9 AC-Trie=9 AC-DFA-Opt=9
+[PASS] T09_NIDS安全特征检测   | N=72  k=4  | Hits=3   | Naive-BF=3 Iter-KMP=3 Iter-BMH=3 AC-Trie=3 AC-DFA-Opt=3
+[PASS] T10_重复对抗串验证      | N=20  k=3  | Hits=19  | Naive-BF=19 Iter-KMP=19 Iter-BMH=19 AC-Trie=19 AC-DFA-Opt=19
+=== 汇总: 10/10 项测试全部一致通过 ===
